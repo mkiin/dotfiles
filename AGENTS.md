@@ -4,6 +4,10 @@
 
 - “Ryan” refers to `ryan4yin/nix-config`, the reference for this repository's layout. When deciding where configuration belongs, inspect the corresponding files in the local checkout at `~/ghq/github.com/ryan4yin/nix-config`.
 
+### Nix module options
+
+- Follow the pattern in `modules/nixos/desktop/fonts.nix` for NixOS and Home Manager modules. Bind the module's configuration subtree in the outer `let` (for example, `cfg = config.modules.desktop.fonts;`). Declare options under their full `options` path in the `in` block and read their values through `cfg`, including `config = lib.mkIf cfg.enable { ... };`.
+
 ### Home Manager desktop imports
 
 - Register Linux desktop features under `home/linux/` in the `imports` list of `home/linux/desktop.nix`, even when only one host uses the feature. Keep the feature implementation outside `home/hosts/`.

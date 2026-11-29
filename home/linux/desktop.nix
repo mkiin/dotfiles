@@ -2,6 +2,7 @@
 {
   imports = [
     ./core.nix
+    ./wallpaper-tagger
     ./zzz-dialogue.nix
     ./nextcloud/backup-media.nix
     ./nextcloud/sync-wallpapers.nix
