@@ -8,7 +8,7 @@
 }:
 let
   cfg = config.modules.desktop.wayland;
-  wallpaper = ../../../wallpaper/yukino-yukinoshita-cute-close-up.png;
+  wallpaper = ../../../wallpaper/yukinoshita_yukino__yahari_ore_no_seishun_lovecome_wa_machigatteiru.__051d70f5.png;
 in
 {
   options.modules.desktop.wayland.enable = lib.mkEnableOption "Wayland Display Server";

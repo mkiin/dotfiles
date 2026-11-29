@@ -6,7 +6,7 @@ in
   programs.noctalia.settings.wallpaper = {
     enabled = true;
     directory = wallpaperDir;
-    default.path = "${wallpaperDir}/yukino-yukinoshita-cute-close-up.png";
+    default.path = "${wallpaperDir}/yukinoshita_yukino__yahari_ore_no_seishun_lovecome_wa_machigatteiru.__051d70f5.png";
     fill_mode = "crop";
     transition = [
       "fade"

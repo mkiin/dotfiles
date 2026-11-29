@@ -6,6 +6,8 @@
   ...
 }:
 let
+  cfg = config.modules.desktop.wallpaper-sync;
+  taggerDependency = lib.optional config.modules.desktop.wallpaper-tagger.enable "wallpaper-tagger.service";
   wallpaperDir = "${config.home.homeDirectory}/${myvars.dotfilesdir}/wallpaper";
   stateDir = "%S/wallpaper-sync";
   bisync = lib.concatStringsSep " " [
@@ -18,13 +20,13 @@ in
   options.modules.desktop.wallpaper-sync.enable =
     lib.mkEnableOption "two-way Nextcloud wallpaper sync";
 
-  config = lib.mkIf config.modules.desktop.wallpaper-sync.enable {
+  config = lib.mkIf cfg.enable {
     systemd.user.services.wallpaper-sync-init = {
       Unit = {
         Description = "Initialize wallpaper sync history";
         ConditionPathExists = "!${stateDir}/initialized";
-        Requires = [ "rclone-config.service" ];
-        After = [ "rclone-config.service" ];
+        Requires = [ "rclone-config.service" ] ++ taggerDependency;
+        After = [ "rclone-config.service" ] ++ taggerDependency;
         ConditionPathIsDirectory = wallpaperDir;
       };
       Service = {
@@ -37,8 +39,8 @@ in
     systemd.user.services.wallpaper-sync = {
       Unit = {
         Description = "Sync wallpapers with Nextcloud";
-        Requires = [ "wallpaper-sync-init.service" ];
-        After = [ "wallpaper-sync-init.service" ];
+        Requires = [ "wallpaper-sync-init.service" ] ++ taggerDependency;
+        After = [ "wallpaper-sync-init.service" ] ++ taggerDependency;
         ConditionPathIsDirectory = wallpaperDir;
       };
       Service = {
