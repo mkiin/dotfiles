@@ -9,6 +9,7 @@
     "includePaths": ["flake.nix"],
     "lockFileMaintenance": {
       "enabled": true,
+      "automerge": true,
       "timezone": "Asia/Tokyo",
       "schedule": ["* 4-7 * * *"]
     }
