@@ -2,7 +2,7 @@
 {
   disko.devices.disk.system = {
     type = "disk";
-    device = "/dev/disk/by-id/ata-UDSS_UD3CS1HT301-512G_TUSMA24B2X02526";
+    device = "/dev/disk/by-id/nvme-GMK_512GB_AA202608173102";
     content = {
       type = "gpt";
       partitions = {
