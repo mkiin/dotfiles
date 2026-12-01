@@ -42,7 +42,7 @@ in
         neededForUsers = true;
         mode = "0400";
       };
-      nextcloud-app-password = lib.mkIf cfg.desktop.enable {
+      nextcloud = lib.mkIf cfg.desktop.enable {
         recipients = [ "desktops" ];
         mode = "0400";
         owner = myvars.username;
