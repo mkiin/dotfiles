@@ -183,7 +183,7 @@ nix run .#remote-switch -- <target_host>
 - インターネット接続
 - インストール対象の SSD（既存データはすべて失われる）
 - パスフレーズ付き復旧用 SSH 秘密鍵を保存した USB
-- 復旧鍵で復号できる `user-password.enc`・`rclone-r2.conf.enc`・`nextcloud-app-password.enc`
+- 復旧鍵で復号できる `user-password.enc`・`rclone-r2.conf.enc`・`nextcloud.enc`
 - `installer/initial-password-hash` に設定した初期パスワード
 
 対象 SSD が `hosts/<target_host>/disko.nix` のパーティション構成を収容できることを確認する。
@@ -305,7 +305,7 @@ sudo umount /mnt/recovery
 ```bash
 sudo age --decrypt -i /etc/ssh/ssh_host_ed25519_key secrets/user-password.enc > /dev/null
 sudo age --decrypt -i /etc/ssh/ssh_host_ed25519_key secrets/rclone-r2.conf.enc > /dev/null
-sudo age --decrypt -i /etc/ssh/ssh_host_ed25519_key secrets/nextcloud-app-password.enc > /dev/null
+sudo age --decrypt -i /etc/ssh/ssh_host_ed25519_key secrets/nextcloud.enc > /dev/null
 ```
 
 ### 6. 本番構成を適用

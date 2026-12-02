@@ -13,7 +13,7 @@
 
       logo = {
         type = "kitty";
-        source = "${config.home.homeDirectory}/${myvars.dotfilesdir}/assets/remielle.gif";
+        source = "${config.home.homeDirectory}/${myvars.dotfilesdir}/assets/dracaene.gif";
         height = 16;
         preserveAspectRatio = true;
         padding = {

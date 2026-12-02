@@ -11,7 +11,10 @@ in
     inputs.agent-skills.homeManagerModules.default
   ];
 
-  home.packages = [ pkgs.bubblewrap ]; # Codex sandbox
+  home.packages = [
+    pkgs.bubblewrap # Codex sandbox
+    agentPackages.orca
+  ];
 
   programs.agent-skills = {
     enable = true;
