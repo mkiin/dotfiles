@@ -16,6 +16,17 @@ let
       Region) exec ${noctalia} msg screenshot-region --directory ${regionDirectory} ;;
     esac
   '';
+  recorderMenu = pkgs.writeShellScript "screen-recorder-menu" ''
+    recorder() {
+      ${noctalia} msg plugin mkiin/screen_recorder:service all "$@"
+    }
+    choice=$(printf '%s\n' Focused Region Stop | ${noctalia} dmenu -p "Screen Recorder") || exit $?
+    case "$choice" in
+      Focused) recorder start focused ;;
+      Region) recorder start region ;;
+      Stop) recorder stop && recorder replay-stop ;;
+    esac
+  '';
 in
 {
   programs.noctalia.settings = {
@@ -121,6 +132,7 @@ in
       end = [
         "tray"
         "wallpaper"
+        "screen-recorder_slate"
         "network_slate"
         "volume_slate"
         "notifications"
@@ -202,6 +214,11 @@ in
         type = "network";
         show_label = false;
         actions.left = "panel-toggle control-center network";
+      };
+
+      screen-recorder_slate = {
+        type = "mkiin/screen_recorder:recorder";
+        actions.left = "exec ${recorderMenu}";
       };
 
       volume_slate = {
