@@ -1,0 +1,59 @@
+{
+  "id": "doro",
+  "displayName": "Doro",
+  "spritesheetPath": "spritesheet.png",
+  "frame": {
+    "width": 240,
+    "height": 232
+  },
+  "defaultAnimation": "idle",
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 8,
+      "frameDurationsMs": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    "running": {
+      "row": 1,
+      "frames": 3,
+      "frameDurationsMs": [
+        100,
+        100,
+        100
+      ]
+    },
+    "waiting": {
+      "row": 2,
+      "frames": 4,
+      "frameDurationsMs": [
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "review": {
+      "row": 3,
+      "frames": 8,
+      "frameDurationsMs": [
+        100,
+        100,
+        100,
+        50,
+        100,
+        100,
+        100,
+        50
+      ]
+    }
+  }
+}
