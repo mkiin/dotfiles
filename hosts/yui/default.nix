@@ -18,5 +18,5 @@
   networking.hostName = "yui";
   services.openssh.enable = false;
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "27.05";
 }
