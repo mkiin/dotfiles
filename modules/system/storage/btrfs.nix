@@ -51,7 +51,7 @@
                     ];
                     postCreateHook = ''
                       MNTPOINT=$(mktemp -d)
-                      mount -t btrfs /dev/disk/by-label/nixos "$MNTPOINT"
+                      mount -t btrfs -o subvol=/ /dev/disk/by-partlabel/disk-main-root "$MNTPOINT"
                       btrfs subvolume snapshot -r "$MNTPOINT/@root" "$MNTPOINT/@root-blank"
                       umount "$MNTPOINT"
                       rmdir "$MNTPOINT"

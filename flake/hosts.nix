@@ -34,7 +34,8 @@ in
   den.aspects.yukino.includes = [
     role.base
     role.desktop
-    system.storage.ext4
+    system.storage.btrfs
+    system.storage.impermanence
     system.compat
     system.hardware.cpu.amd-sensors
     system.hardware.gpu.nvidia

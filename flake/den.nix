@@ -21,7 +21,7 @@ in
     options = {
       diskDevice = lib.mkOption {
         type = lib.types.str;
-        description = "Target disk path under /dev/disk/by-id/ for the zroot ZFS pool.";
+        description = "Target disk path under /dev/disk/by-id/ for disko.";
       };
       primaryOutput = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
