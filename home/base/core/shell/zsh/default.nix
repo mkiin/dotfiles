@@ -55,6 +55,8 @@
         vim = "nvim";
         zd = "zeditor";
 
+        agyx = "agy --dangerously-skip-permissions";
+
         cla = "claude";
         claa = "claude --enable-auto-mode";
 

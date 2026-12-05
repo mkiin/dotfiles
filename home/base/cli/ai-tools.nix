@@ -13,6 +13,7 @@ in
 
   home.packages = [
     pkgs.bubblewrap # Codex sandbox
+    agentPackages.antigravity-cli
     agentPackages.orca
   ];
 
