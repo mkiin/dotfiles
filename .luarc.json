@@ -7,5 +7,5 @@
     "${3rd}/luv/library"
   ],
   "workspace.useGitIgnore": true,
-  "workspace.ignoreDir": [".git", ".direnv", "result", "node_modules", "matugen/**", "wallust/**"]
+  "workspace.ignoreDir": [".git", ".direnv", "result", "node_modules"]
 }
