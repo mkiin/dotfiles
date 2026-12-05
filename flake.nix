@@ -18,12 +18,9 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
-    disko = {
-      url = "github:nix-community/disko/v1.13.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     flake-parts.url = "github:hercules-ci/flake-parts";
+    den.url = "github:denful/den";
+    import-tree.url = "github:denful/import-tree";
     nvimx.url = "github:myuron/nvimx";
     hyprland.url = "github:hyprwm/Hyprland";
     aagl.url = "github:ezKEa/aagl-gtk-on-nix";
@@ -31,6 +28,17 @@
 
     home-manager = {
       url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    impermanence = {
+      url = "github:nix-community/impermanence";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
+    disko = {
+      url = "github:nix-community/disko/v1.13.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -60,16 +68,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    fastfetch-src = {
-      url = "github:fastfetch-cli/fastfetch/2.69.0";
-      flake = false;
-    };
-
-    cloudflare-skills = {
-      url = "github:cloudflare/skills";
-      flake = false;
-    };
-
     ponytail-skill = {
       url = "github:DietrichGebert/ponytail";
       flake = false;
@@ -79,6 +77,10 @@
   outputs =
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [ ./flake ];
+      imports = [
+        (inputs.import-tree ./flake)
+        (inputs.import-tree ./hosts)
+        (inputs.import-tree ./modules)
+      ];
     };
 }

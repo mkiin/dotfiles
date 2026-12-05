@@ -30,8 +30,6 @@
         "*.lock"
         ".git/**"
         "secrets/**"
-        "home/base/gui/themes/wallust/templates/**"
-        "home/base/gui/themes/matugen/templates/**"
       ];
     };
     pre-commit = {
@@ -41,7 +39,11 @@
           enable = true;
           package = config.treefmt.build.wrapper;
         };
-        deadnix.enable = true;
+        deadnix = {
+          enable = true;
+          # Den policies introspect lambda pattern names via builtins.functionArgs.
+          settings.noLambdaPatternNames = true;
+        };
         statix.enable = false;
         convco = {
           enable = true;
