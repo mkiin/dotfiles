@@ -5,9 +5,6 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'cachix/cachix-action@v18.0.0'
-        - 'nix-community/cache-nix-action@v7'
-        - 'nixbuild/nix-quick-install-action@v36'
     '.github/workflows/nix-diff.yaml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/cachix-action@v18.0.0'

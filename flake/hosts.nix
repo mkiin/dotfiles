@@ -67,5 +67,6 @@ in
     system.networking.wake-on-lan
     services.vaultwarden.server
     services.nextcloud.server
+    services.github-runner
   ];
 }
