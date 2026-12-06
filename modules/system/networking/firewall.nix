@@ -1,6 +1,12 @@
 { lib, ... }:
 {
   den.aspects.system.networking.firewall = {
+    # Block outbound traffic to known malware distribution IPs on all hosts.
+    firewall.nftOutputDropIps = [
+      "89.127.233.127"
+      "89.126.250.172"
+    ];
+
     nixos =
       { firewall, ... }:
       let

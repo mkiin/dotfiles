@@ -25,12 +25,10 @@ in
       };
       primaryOutput = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
-        default = null;
         description = "Primary display output name (e.g. DP-2) for greeter, Noctalia, and Sunshine.";
       };
       keyboardLayout = lib.mkOption {
         type = lib.types.str;
-        default = "us";
         description = "XKB / console keyboard layout.";
       };
       sshPublicKey = lib.mkOption {

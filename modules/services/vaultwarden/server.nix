@@ -5,7 +5,7 @@ in
 {
   den.aspects.services.vaultwarden.server = {
     persist.directories = [
-      "/var/lib/bitwarden_rs"
+      "/var/lib/vaultwarden"
       "/var/backup/vaultwarden"
     ];
 
