@@ -46,9 +46,13 @@ jobs:
       - name: Build NixOS (yukino)
         env:
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-        run: cachix watch-exec mkiin-dotfiles -- nix run .#build -- yukino
+        run: |
+          nix run .#build -- yukino
+          cachix push mkiin-dotfiles ./result
 
       - name: Build NixOS (yui)
         env:
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-        run: cachix watch-exec mkiin-dotfiles -- nix run .#build -- yui
+        run: |
+          nix run .#build -- yui
+          cachix push mkiin-dotfiles ./result

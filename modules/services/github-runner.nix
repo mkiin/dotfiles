@@ -6,7 +6,7 @@ let
   repos = {
     dotfiles = {
       url = "https://github.com/mkiin/dotfiles";
-      count = 1;
+      count = 2;
     };
   };
 in
