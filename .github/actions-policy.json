@@ -1,0 +1,43 @@
+{
+  "name": "Protect self-hosted runner workflows",
+  "target": "actions",
+  "enforcement": "active",
+  "conditions": {
+    "workflow_path": {
+      "include": [
+        "~ALL"
+      ],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "restrict_actions_actors",
+      "parameters": {
+        "allowed_actors": [
+          {
+            "id": 136669318,
+            "type": "User"
+          },
+          {
+            "id": 2740,
+            "type": "App"
+          }
+        ]
+      }
+    },
+    {
+      "type": "restrict_action_events",
+      "parameters": {
+        "allowed_events": [
+          "push",
+          "pull_request",
+          "workflow_dispatch"
+        ]
+      }
+    },
+    {
+      "type": "require_lockfile"
+    }
+  ]
+}
