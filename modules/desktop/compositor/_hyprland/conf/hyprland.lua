@@ -10,6 +10,5 @@ if package.searchpath("noctalia", package.path) then
 end
 
 hl.on("hyprland.start", function()
-  -- Disable NVIDIA Wayland Explicit Sync via env var to prevent an RssAnon memory leak in libnvidia-eglcore.
-  hl.exec_cmd("uwsm app -- env __NV_DISABLE_EXPLICIT_SYNC=1 noctalia")
+  hl.exec_cmd("uwsm app -- noctalia")
 end)

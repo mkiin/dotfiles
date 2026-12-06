@@ -76,6 +76,7 @@ in
             settings = {
               "browser.tabs.warnOnClose" = false;
               "browser.tabs.closeWindowWithLastTab" = false;
+              "browser.tabs.unloadOnLowMemory" = true;
               "browser.ctrlTab.sortByRecentlyUsed" = true;
               "browser.startup.page" = 3;
               "browser.toolbars.bookmarks.visibility" = "always";
@@ -85,6 +86,7 @@ in
               "zen.view.use-single-toolbar" = false;
               "zen.view.compact.hide-toolbar" = false;
               "zen.workspaces.continue-where-left-off" = true;
+              "zen.tab-unloader.enabled" = true;
               "zen.urlbar.behavior" = "float";
 
               "xpinstall.signatures.required" = false;

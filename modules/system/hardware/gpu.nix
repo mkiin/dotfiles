@@ -33,12 +33,17 @@
             powerManagement.enable = true;
             modesetting.enable = true;
           };
+
+          # Disable NVIDIA Wayland Explicit Sync to prevent an RssAnon memory leak in libnvidia-eglcore.
+          environment.sessionVariables.__NV_DISABLE_EXPLICIT_SYNC = "1";
         };
 
       homeManager = {
         home.sessionVariables = {
           LIBVA_DRIVER_NAME = "nvidia";
           NVD_BACKEND = "direct";
+          # Disable NVIDIA Wayland Explicit Sync to prevent an RssAnon memory leak in libnvidia-eglcore.
+          __NV_DISABLE_EXPLICIT_SYNC = "1";
         };
       };
     };
