@@ -25,6 +25,16 @@ in
     system.security.sudo
 
     development.shell.zsh
+    development.shell.starship
+    development.shell.atuin
+    development.shell.fzf
+    development.shell.zoxide
+    development.shell.eza
+    development.shell.bat
+    development.shell.ripgrep
+    development.shell.fd
+    development.shell.jq
+    development.shell.btop
     development.vcs.git
     development.vcs.delta
     development.vcs.lazygit
