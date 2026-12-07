@@ -1,80 +1,97 @@
-# dotfiles
+<h1 align="center">dotfiles</h1>
 
-My personal NixOS configuration, managed with Nix flakes and Home Manager.
+<p align="center">
+  NixOS &amp; Home Manager configurations built with
+  <a href="https://github.com/denful/den">den</a>,
+  <a href="https://flake.parts">flake-parts</a>, and
+  <a href="https://github.com/denful/import-tree">import-tree</a>.
+</p>
 
-The current setup targets my main desktop, `oregairu-yukino`, running NixOS with Hyprland.
+<p align="center">
+  <img src="assets/screen-shot/desktop.gif" alt="yukino desktop showcase — Hyprland, Noctalia, Ghostty, Neovim, and bottom" />
+</p>
 
-## Stack
+## Hosts
 
-- NixOS
-- Home Manager
-- Hyprland
-- Quickshell
-- WezTerm
-- Neovim
-- agenix
-- flake-parts
-- treefmt
+| Host | Role | Environment | Storage | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| `yukino` | Desktop | Hyprland + Noctalia | Btrfs + Impermanence | NVIDIA GPU, gaming |
+| `yui` | Laptop | Niri + Noctalia | ext4 | AMD GPU |
+| `iroha` | Server | Headless | Btrfs + Impermanence | Tailscale Serve, Vaultwarden, Nextcloud, GitHub Actions runners |
 
-## Usage
+```mermaid
+flowchart LR
+  subgraph tailnet["Tailnet (Tailscale)"]
+    subgraph yui["yui (Laptop)"]
+      u1["rbw / Noctalia"]
+      u2["Moonlight"]
+      u3["rclone Client"]
+    end
 
-Build the NixOS configuration without activating it:
+    subgraph yukino["yukino (Desktop)"]
+      y1["rbw / Noctalia"]
+      y2["Sunshine"]
+      y3["rclone Backup"]
+    end
 
-```sh
-nix run .#build -- oregairu-yukino
+    subgraph iroha["iroha (Server)"]
+      i1["Vaultwarden"]
+      i2["GitHub Runners"]
+      i3["Nextcloud"]
+    end
+
+    u1 ~~~ y1 -. "Bitwarden" .-> i1
+    u2 -- "Streaming" --> y2 ~~~ i2
+    u3 ~~~ y3 -- "Tailscale Serve" --> i3
+    yui -. "Tailscale Serve" .-> iroha
+    yui -. "Bitwarden" .-> iroha
+  end
+
+  cachix[("Cachix")]
+
+  i2 -- "push" --> cachix
+
+  style tailnet fill:none,stroke:#3b82f6,stroke-width:2px
 ```
-
-Build and switch to the configuration:
-
-```sh
-nix run .#switch -- oregairu-yukino
-```
-
-Run flake checks:
-
-```sh
-nix flake check
-```
-
-Format the repository:
-
-```sh
-nix fmt
-```
-
-When no hostname is specified, `build` and `switch` use the current system hostname.
 
 ## Structure
 
+Every Nix file under `flake/`, `hosts/`, and `modules/` is auto-imported via `import-tree`. Aspects co-locate their NixOS, Home Manager, persistence, firewall, and secret declarations, and server-published endpoints are broadcast across hosts through `den` quirks and policies.
+
 ```text
 .
-├── flake.nix
-├── flake/
-│   ├── apps/       # Flake apps such as build and switch
-│   └── hosts/      # nixosConfigurations
-├── hosts/          # Host-specific NixOS configuration
-├── modules/
-│   └── nixos/      # Reusable NixOS modules
-├── home/           # Home Manager configuration
-├── secrets/        # agenix configuration
-└── vars/           # Shared variables
+├── flake.nix         # Flake entry point (flake-parts + import-tree)
+├── flake/            # den schemas, quirks, policies, hosts, roles, apps, formatter
+├── hosts/            # Host-specific hardware, displays, disko, and overrides
+├── modules/          # Aspect-oriented den modules
+│   ├── system/       # Core OS, hardware, networking, security, storage
+│   ├── desktop/      # Wayland, Hyprland, Niri, Noctalia, wallpapers, apps
+│   ├── development/  # Shell, editors, VCS, language toolchains, AI agents
+│   ├── gaming/       # Steam, local launchers, Sunshine / Moonlight
+│   └── services/     # Vaultwarden, Nextcloud, GitHub Actions runners
+├── installer/        # Minimal ISO bootstrap files
+├── secrets/          # Encrypted secrets managed with nix-secrets
+├── wallpaper/        # Wallpaper collection
+└── assets/           # Stickers and screenshots
 ```
 
-Host-specific configuration lives under `hosts/`, while reusable system configuration is kept under `modules/nixos/`.
+## Usage
 
-Home Manager is integrated into the NixOS configuration and manages the user environment under `home/`.
+Commands default to the current hostname when `[host]` is omitted.
 
-## Installation
+```sh
+# Build without activating
+nix run .#build -- [host]
 
-Boot a NixOS ISO and run `install` for a fresh setup or `reinstall` to restore
-your password and rclone configuration. See the [installation instructions](docs/reinstall-operations.md).
+# Build and switch
+nix run .#switch -- [host]
 
-## Screenshots
+# Deploy to a remote host over SSH / Tailscale
+nix run .#remote-switch -- <host>
 
-### Desktop
+# Format and verify
+nix fmt
+nix flake check
+```
 
-![Hyprland desktop](assets/screen-shot/desktop-1.png)
-
-### Lock screen
-
-![Noctalia lock screen](assets/screen-shot/lockscreen.png)
+For fresh and remote NixOS installations, see [INSTALL.md](INSTALL.md).
