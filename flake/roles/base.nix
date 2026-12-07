@@ -35,6 +35,7 @@ in
     development.shell.fd
     development.shell.jq
     development.shell.btop
+    development.shell.bottom
     development.vcs.git
     development.vcs.delta
     development.vcs.lazygit

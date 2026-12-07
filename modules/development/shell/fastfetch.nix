@@ -13,9 +13,9 @@
             logo = {
               type = "kitty";
               source = "${config.home.homeDirectory}/${user.dotfilesDir}/assets/dracaene.gif";
-              height = 16;
+              height = 10;
               preserveAspectRatio = true;
-              padding.top = 1;
+              padding.top = 2;
               printRemaining = false;
               animationFrame = 0;
             };
