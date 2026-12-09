@@ -51,6 +51,7 @@ in
     gaming.local.nikke
     gaming.local.zzz
     gaming.sunshine.host
+    services.harmonia.client
     services.nextcloud.backup
   ];
 
@@ -62,6 +63,7 @@ in
     system.hardware.backlight
     desktop.compositor.niri
     gaming.sunshine.client
+    services.harmonia.client
   ];
 
   den.aspects.iroha.includes = [
@@ -73,5 +75,6 @@ in
     services.vaultwarden.server
     services.nextcloud.server
     services.github-runner
+    services.harmonia.server
   ];
 }

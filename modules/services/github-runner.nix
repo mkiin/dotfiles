@@ -2,6 +2,7 @@
 let
   githubAppId = 6081175;
   githubLogin = "mkiin";
+  cacheRoots = "/nix/var/nix/gcroots/dotfiles-ci";
 
   repos = {
     dotfiles = {
@@ -31,6 +32,9 @@ in
           max-free = 60 * 1024 * 1024 * 1024;
         };
 
+        users.groups.dotfiles-cache = { };
+        systemd.tmpfiles.rules = [ "d ${cacheRoots} 2770 root dotfiles-cache -" ];
+
         services.github-runners = lib.mapAttrs' (
           repoName: repoCfg:
           let
@@ -50,6 +54,12 @@ in
 
             ephemeral = true;
             replace = true;
+
+            extraEnvironment.HARMONIA_GC_ROOTS = cacheRoots;
+            serviceOverrides = {
+              SupplementaryGroups = [ "dotfiles-cache" ];
+              ReadWritePaths = [ cacheRoots ];
+            };
 
             extraLabels = [
               "nixos"

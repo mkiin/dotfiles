@@ -43,19 +43,25 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
+      - name: Locate desktop GC roots on main
+        id: gc-roots
+        if: github.ref == 'refs/heads/main'
+        run: echo "directory=${HARMONIA_GC_ROOTS:-}" >> "$GITHUB_OUTPUT"
+
       - name: Build NixOS (yukino)
         env:
+          OUT_LINK: ${{ steps.gc-roots.outputs.directory || runner.temp }}/yukino
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
         run: |
-          nix run .#build -- yukino
-          cachix push mkiin-dotfiles ./result
+          nix run .#build -- yukino --out-link "$OUT_LINK"
+          cachix push mkiin-dotfiles "$OUT_LINK"
 
       - name: Build NixOS (yui)
         env:
-          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-        run: |
-          nix run .#build -- yui
-          cachix push mkiin-dotfiles ./result
+          OUT_LINK: ${{ steps.gc-roots.outputs.directory || runner.temp }}/yui
+        run: nix run .#build -- yui --out-link "$OUT_LINK"
 
       - name: Build NixOS (iroha)
-        run: nix run .#build -- iroha
+        env:
+          OUT_LINK: ${{ steps.gc-roots.outputs.directory || runner.temp }}/iroha
+        run: nix run .#build -- iroha --out-link "$OUT_LINK"
