@@ -65,4 +65,6 @@ jobs:
           cachix push mkiin-dotfiles "$OUT_LINK"
 
       - name: Build NixOS (iroha)
-        run: nix run .#build -- iroha
+        env:
+          OUT_LINK: ${{ steps.gc-roots.outputs.directory || runner.temp }}/iroha
+        run: nix run .#build -- iroha --out-link "$OUT_LINK"
