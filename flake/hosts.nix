@@ -41,6 +41,7 @@ in
     system.storage.btrfs
     system.storage.impermanence
     system.compat
+    system.hardware.cpu.amd
     system.hardware.gpu.nvidia
     system.hardware.scx
     system.networking.wake-on-lan
@@ -58,6 +59,7 @@ in
     role.base
     role.desktop
     system.storage.ext4
+    system.hardware.cpu.amd
     system.hardware.gpu.amd
     system.hardware.backlight
     desktop.compositor.niri
@@ -70,6 +72,7 @@ in
     role.server
     system.storage.btrfs
     system.storage.impermanence
+    system.hardware.cpu.amd
     system.hardware.gpu.amd
     system.networking.wake-on-lan
     services.vaultwarden.server

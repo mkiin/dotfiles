@@ -12,7 +12,6 @@ in
     system.maintenance.trash
     system.hardware.kernel
     system.hardware.systemd-boot
-    system.hardware.cpu.amd
     system.hardware.swap.zram
     system.hardware.power
     system.networking.networkmanager
