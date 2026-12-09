@@ -59,10 +59,7 @@ jobs:
       - name: Build NixOS (yui)
         env:
           OUT_LINK: ${{ steps.gc-roots.outputs.directory || runner.temp }}/yui
-          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-        run: |
-          nix run .#build -- yui --out-link "$OUT_LINK"
-          cachix push mkiin-dotfiles "$OUT_LINK"
+        run: nix run .#build -- yui --out-link "$OUT_LINK"
 
       - name: Build NixOS (iroha)
         env:
