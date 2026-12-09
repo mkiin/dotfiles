@@ -21,41 +21,19 @@
 
 ### Host connections
 
+The hosts connect over Tailscale.
+
 ```mermaid
 flowchart LR
-  subgraph tailnet["Tailnet (Tailscale)"]
-    subgraph yui["yui (Laptop)"]
-      u1["rbw / Noctalia"]
-      u2["Moonlight"]
-      u3["rclone Client"]
-    end
+  yuiVault["yui · rbw / Noctalia"] -->|Bitwarden| vault["iroha · Vaultwarden"]
+  yukinoVault["yukino · rbw / Noctalia"] -->|Bitwarden| vault
 
-    subgraph yukino["yukino (Desktop)"]
-      y1["rbw / Noctalia"]
-      y2["Sunshine"]
-      y3["rclone Backup"]
-    end
+  yuiFiles["yui · rclone"] -->|WebDAV| files["iroha · Nextcloud"]
+  yukinoBackup["yukino · rclone backup"] -->|WebDAV| files
 
-    subgraph iroha["iroha (Server)"]
-      i1["Vaultwarden"]
-      i2["GitHub Runners"]
-      i3["Nextcloud"]
-      i4["Harmonia"]
-    end
-
-    u1 ~~~ y1 -. "Bitwarden" .-> i1
-    u2 -- "Streaming" --> y2 ~~~ i2
-    u3 ~~~ y3 -- "Tailscale Serve" --> i3
-    yui -. "Tailscale Serve" .-> iroha
-    yui -. "Bitwarden" .-> iroha
-    yui & yukino -- "fetch builds" --> i4
-  end
-
-  cachix[("Cachix")]
-
-  i2 -- "push yukino build" --> cachix
-
-  style tailnet fill:none,stroke:#3b82f6,stroke-width:2px
+  nixClients["yui + yukino · Nix"] -->|fetch builds| harmonia["iroha · Harmonia"]
+  moonlight["yui · Moonlight"] -->|streaming| sunshine["yukino · Sunshine"]
+  runner["iroha · GitHub Actions runner"] -->|push yukino build| cachix["Cachix"]
 ```
 
 ## Structure
