@@ -26,6 +26,7 @@
     hyprland.url = "github:hyprwm/Hyprland";
     aagl.url = "github:ezKEa/aagl-gtk-on-nix";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    airmonitor.url = "github:mkiin/airmonitor";
 
     home-manager = {
       url = "github:nix-community/home-manager";

@@ -78,5 +78,6 @@ in
     services.nextcloud.server
     services.github-runner
     services.harmonia.server
+    services.airmonitor.server
   ];
 }
