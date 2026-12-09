@@ -47,14 +47,14 @@ jobs:
         env:
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
         run: |
-          nix run .#build -- yukino
+          bash .github/scripts/build-desktop.sh yukino
           cachix push mkiin-dotfiles ./result
 
       - name: Build NixOS (yui)
         env:
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
         run: |
-          nix run .#build -- yui
+          bash .github/scripts/build-desktop.sh yui
           cachix push mkiin-dotfiles ./result
 
       - name: Build NixOS (iroha)
