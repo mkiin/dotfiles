@@ -1,11 +1,9 @@
-{ lib, ... }:
 {
   den.aspects.system.hardware.gpu = {
     amd = {
       nixos = {
         hardware.graphics.enable = true;
         boot.initrd.kernelModules = [ "amdgpu" ];
-        powerManagement.cpuFreqGovernor = lib.mkDefault "schedutil";
       };
     };
 
