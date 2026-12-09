@@ -60,7 +60,7 @@
               ${isNonInteractive}
               ${resolveHost}
 
-              def main [name?: string] {
+              def main [name?: string, --out-link: string = "result"] {
                 let host = resolve-host $name
                 let quoted_host = $host | to json --raw
                 let target = $".#nixosConfigurations.($quoted_host).config.system.build.toplevel"
@@ -68,9 +68,9 @@
                 print $"Building NixOS configuration: ($host)"
 
                 if (is-non-interactive) {
-                  exec nix build $target ${nixBuildFlags}
+                  exec nix build $target --out-link $out_link ${nixBuildFlags}
                 } else {
-                  exec ${nom} build $target ${nixBuildFlags}
+                  exec ${nom} build $target --out-link $out_link ${nixBuildFlags}
                 }
               }
             ''
