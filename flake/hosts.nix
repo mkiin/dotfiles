@@ -41,7 +41,6 @@ in
     system.storage.btrfs
     system.storage.impermanence
     system.compat
-    system.hardware.cpu.amd-sensors
     system.hardware.gpu.nvidia
     system.hardware.scx
     system.networking.wake-on-lan
@@ -71,6 +70,7 @@ in
     role.server
     system.storage.btrfs
     system.storage.impermanence
+    system.hardware.gpu.amd
     system.networking.wake-on-lan
     services.vaultwarden.server
     services.nextcloud.server
