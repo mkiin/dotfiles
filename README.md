@@ -19,6 +19,8 @@
 | `yui` | Laptop | Niri + Noctalia | ext4 | AMD GPU |
 | `iroha` | Server | Headless | Btrfs + Impermanence | Tailscale Serve, Vaultwarden, Nextcloud, GitHub Actions runners |
 
+### Host connections
+
 ```mermaid
 flowchart LR
   subgraph tailnet["Tailnet (Tailscale)"]
@@ -38,6 +40,7 @@ flowchart LR
       i1["Vaultwarden"]
       i2["GitHub Runners"]
       i3["Nextcloud"]
+      i4["Harmonia"]
     end
 
     u1 ~~~ y1 -. "Bitwarden" .-> i1
@@ -45,11 +48,12 @@ flowchart LR
     u3 ~~~ y3 -- "Tailscale Serve" --> i3
     yui -. "Tailscale Serve" .-> iroha
     yui -. "Bitwarden" .-> iroha
+    yui & yukino -- "fetch builds" --> i4
   end
 
   cachix[("Cachix")]
 
-  i2 -- "push" --> cachix
+  i2 -- "push yukino build" --> cachix
 
   style tailnet fill:none,stroke:#3b82f6,stroke-width:2px
 ```
