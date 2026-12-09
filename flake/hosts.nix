@@ -40,7 +40,6 @@ in
     role.desktop
     system.storage.btrfs
     system.storage.impermanence
-    system.compat
     system.hardware.cpu.amd
     system.hardware.gpu.nvidia
     system.hardware.scx

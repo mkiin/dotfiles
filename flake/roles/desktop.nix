@@ -9,6 +9,7 @@ let
 in
 {
   den.aspects.role.desktop.includes = [
+    system.compat
     system.hardware.bluetooth
     system.hardware.fwupd
     system.networking.ssh
