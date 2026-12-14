@@ -28,6 +28,26 @@ in
       { pkgs, ... }:
       let
         pkg = inputs.airmonitor.packages.${pkgs.stdenv.hostPlatform.system}.web;
+        dbPath = "/var/lib/airmonitor/airmonitor.sqlite";
+        commonServiceConfig = {
+          Type = "simple";
+          User = "airmonitor";
+          Group = "airmonitor";
+          StateDirectory = "airmonitor";
+          StateDirectoryMode = "0700";
+          WorkingDirectory = "/var/lib/airmonitor";
+          Restart = "on-failure";
+
+          NoNewPrivileges = true;
+          PrivateTmp = true;
+          ProtectSystem = "strict";
+          ProtectHome = true;
+          ProtectKernelTunables = true;
+          ProtectKernelModules = true;
+          ProtectControlGroups = true;
+          RestrictSUIDSGID = true;
+          LockPersonality = true;
+        };
       in
       {
         users.groups.airmonitor = { };
@@ -49,30 +69,26 @@ in
             NODE_ENV = "production";
             HOST = "127.0.0.1";
             PORT = toString port;
-            DB_PATH = "/var/lib/airmonitor/airmonitor.sqlite";
+            DB_PATH = dbPath;
             CORS_ORIGIN = "https://${domain}";
           };
 
-          serviceConfig = {
-            Type = "simple";
-            User = "airmonitor";
-            Group = "airmonitor";
-            StateDirectory = "airmonitor";
-            StateDirectoryMode = "0700";
-            WorkingDirectory = "/var/lib/airmonitor";
+          serviceConfig = commonServiceConfig // {
             ExecStart = lib.getExe pkg;
-            Restart = "on-failure";
             RestartSec = "5s";
+          };
+        };
 
-            NoNewPrivileges = true;
-            PrivateTmp = true;
-            ProtectSystem = "strict";
-            ProtectHome = true;
-            ProtectKernelTunables = true;
-            ProtectKernelModules = true;
-            ProtectControlGroups = true;
-            RestrictSUIDSGID = true;
-            LockPersonality = true;
+        systemd.services.airmonitor-collect = {
+          description = "AirMonitor USB serial collector";
+          wantedBy = [ "multi-user.target" ];
+          environment = {
+            DB_PATH = dbPath;
+            SERIAL_DEVICE = "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5C63001357-if00";
+          };
+          serviceConfig = commonServiceConfig // {
+            ExecStart = lib.getExe' pkg "airmonitor-collect";
+            RestartSec = "15s";
           };
         };
       };

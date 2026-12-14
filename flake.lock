@@ -68,11 +68,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796885482,
-        "narHash": "sha256-28BJGsgb5apd55B2V/M1FfYtZ3wfHysGo5cBd+u9JNk=",
+        "lastModified": 1797250836,
+        "narHash": "sha256-an+vig9xbMhSk+8YtZMpQJP2+6vQ8M8PxhJ84MC1a08=",
         "owner": "mkiin",
         "repo": "airmonitor",
-        "rev": "c6211f5dccb8b9c3717cea8b190a88c93175e5aa",
+        "rev": "b3238a43b5cf9ecb8fe631e9b0a524a4fdf99740",
         "type": "github"
       },
       "original": {
