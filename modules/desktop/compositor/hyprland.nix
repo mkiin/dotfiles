@@ -46,6 +46,33 @@ in
         ...
       }:
       let
+        cycleAudioDevice = pkgs.writeShellApplication {
+          name = "cycle-audio-device";
+          runtimeInputs = [
+            pkgs.jq
+            pkgs.pulseaudio
+          ];
+          text = ''
+            kind=$1
+            current=$(pactl "get-default-$kind" 2>/dev/null || true)
+            next=$(pactl --format=json list "''${kind}s" | jq -r \
+              --arg kind "$kind" --arg current "$current" '
+                map(select($kind == "sink" or (.monitor_source // "") == ""))
+                | map(select(.active_port as $active
+                  | all(.ports[]?; .name != $active or .availability != "not available")))
+                | sort_by(.index)
+                | map(.name)
+                | if length == 0 then empty
+                  else .[((index($current) // -1) + 1) % length]
+                  end
+              ')
+
+            if [[ -n "$next" && "$next" != "$current" ]]; then
+              exec pactl "set-default-$kind" "$next"
+            fi
+          '';
+        };
+
         screenshotAppName = pkgs.writeShellApplication {
           name = "screenshot-app-name";
           runtimeInputs = [
@@ -77,6 +104,7 @@ in
       in
       {
         home.packages = [
+          cycleAudioDevice
           screenshotWindow
           screenshotAppName
         ];

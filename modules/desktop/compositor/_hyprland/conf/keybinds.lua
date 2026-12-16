@@ -12,6 +12,11 @@ hl.bind(mod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("vesktop"))
 
+-- Audio
+
+hl.bind(mod .. " + O", hl.dsp.exec_cmd("cycle-audio-device sink"))
+hl.bind(mod .. " + M", hl.dsp.exec_cmd("cycle-audio-device source"))
+
 -- Wallpaper
 
 hl.bind(mod .. " + W", hl.dsp.exec_cmd("noctalia msg wallpaper-next"))
