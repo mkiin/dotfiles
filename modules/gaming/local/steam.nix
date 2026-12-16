@@ -12,6 +12,7 @@
         protontricks.enable = true;
         extest.enable = true;
       };
+      programs.gamescope.enable = true;
       programs.gamemode.enable = true;
       programs.honkers-railway-launcher.enable = true;
       programs.sleepy-launcher.enable = true;

@@ -48,26 +48,26 @@ When the agent executes a command:
 
 - When an authorized task needs administrator privileges, execute the required command yourself through `pkexec` so that the graphical polkit authentication dialog appears. The user will enter their password in that dialog.
 - Do not hand an authorized operation back to the user as a `sudo` command or request their password in chat or through tool input.
-- Use an absolute executable path with `pkexec`. Keep builds and other unprivileged work under the normal user; elevate only the operation that requires it.
-- The existing `switch` app invokes `sudo` internally. Account for that when executing an authorized switch so authentication uses the graphical dialog rather than handing the command back to the user.
+- `pkexec` can change the working directory to `/root`. Resolve the executable and any repository-relative paths or flake references to absolute paths in the unprivileged shell before invoking `pkexec`.
+- Keep builds under the normal user. For an authorized switch, activate the successfully built system with `pkexec` and `nixos-rebuild switch --store-path`. The `switch` flake app invokes `sudo` internally.
 - If graphical authentication is unavailable or canceled, report the blocker. Do not silently fall back to a terminal password prompt.
 - This authentication preference does not authorize unrelated system changes or destructive operations.
 
 ## Flake app commands
 
-Run these flake apps from the repository root. The examples below are for agent execution.
+Run these commands from the repository root. The examples below are for agent execution.
 
 ```sh
 # Build only.
 nix run .#build -- yukino
 
 # Apply the production configuration after a successful build.
-# This app invokes sudo internally; use graphical authentication when executing it.
-nix run .#switch -- yukino
+nix run .#build -- yukino &&
+  pkexec "$(command -v nixos-rebuild)" switch --store-path "$(readlink -f ./result)"
 
 # Install minimal NixOS from the ISO. This erases the target SSD.
 # Execute only when the user has explicitly authorized the installation and target disk.
-pkexec "$(command -v nix)" --extra-experimental-features 'nix-command flakes' run .#install -- \
+pkexec "$(command -v nix)" --extra-experimental-features 'nix-command flakes' run "$PWD#install" -- \
   yukino /dev/disk/by-id/<SSD-ID>
 ```
 
