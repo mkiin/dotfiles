@@ -2,7 +2,10 @@
   den.aspects.desktop.compositor.niri = {
     noctalia-templates.builtin = [ "niri" ];
 
-    nixos.programs.niri.enable = true;
+    nixos = {
+      programs.niri.enable = true;
+      services.displayManager.defaultSession = "niri";
+    };
 
     homeManager =
       { osConfig, ... }:

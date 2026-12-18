@@ -10,7 +10,7 @@ in
 {
   den.aspects.role.desktop.includes = [
     system.compat
-    system.greeter.noctalia
+    system.greeter.tuigreet
     system.hardware.bluetooth
     system.hardware.fwupd
     system.networking.ssh
