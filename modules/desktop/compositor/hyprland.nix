@@ -35,7 +35,7 @@ in
           "gtk"
         ];
 
-        services.displayManager.noctalia-greeter.settings.session.default = "hyprland-uwsm";
+        services.displayManager.defaultSession = "hyprland-uwsm";
       };
 
     homeManager =

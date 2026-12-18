@@ -1,11 +1,10 @@
-{ lib, ... }:
 {
   den.aspects.desktop.compositor.niri = {
     noctalia-templates.builtin = [ "niri" ];
 
     nixos = {
       programs.niri.enable = true;
-      services.displayManager.noctalia-greeter.settings.session.default = lib.mkDefault "niri";
+      services.displayManager.defaultSession = "niri";
     };
 
     homeManager =
