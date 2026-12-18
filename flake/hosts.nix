@@ -42,7 +42,7 @@ in
     system.storage.impermanence
     system.hardware.cpu.amd
     system.hardware.gpu.nvidia
-    system.hardware.scx
+    system.hardware.scx.gaming
     system.networking.wake-on-lan
     desktop.compositor.hyprland
     desktop.wallpaper.tagger
@@ -61,6 +61,7 @@ in
     system.hardware.cpu.amd
     system.hardware.gpu.amd
     system.hardware.backlight
+    system.hardware.scx
     desktop.compositor.niri
     gaming.sunshine.client
     services.harmonia.client
@@ -73,6 +74,7 @@ in
     system.storage.impermanence
     system.hardware.cpu.amd
     system.hardware.gpu.amd
+    system.hardware.scx.server
     system.networking.wake-on-lan
     services.vaultwarden.server
     services.nextcloud.server

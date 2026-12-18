@@ -1,19 +1,25 @@
+let
+  lavd =
+    mode:
+    { config, ... }:
+    {
+      services.scx-loader = {
+        enable = true;
+        config = {
+          default_sched = "scx_lavd";
+          default_mode = mode;
+        };
+      };
+
+      systemd.services.scx_loader.restartTriggers = [
+        config.environment.etc."scx_loader.toml".source
+      ];
+    };
+in
 {
   den.aspects.system.hardware.scx = {
-    nixos =
-      { config, ... }:
-      {
-        services.scx-loader = {
-          enable = true;
-          config = {
-            default_sched = "scx_lavd";
-            default_mode = "Gaming";
-          };
-        };
-
-        systemd.services.scx_loader.restartTriggers = [
-          config.environment.etc."scx_loader.toml".source
-        ];
-      };
+    nixos = lavd "Auto";
+    gaming.nixos = lavd "Gaming";
+    server.nixos = lavd "Server";
   };
 }
