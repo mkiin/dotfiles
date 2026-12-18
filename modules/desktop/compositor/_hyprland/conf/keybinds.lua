@@ -14,8 +14,8 @@ hl.bind(mod .. " + D", hl.dsp.exec_cmd("vesktop"))
 
 -- Audio
 
-hl.bind(mod .. " + O", hl.dsp.exec_cmd("cycle-audio-device sink"))
-hl.bind(mod .. " + M", hl.dsp.exec_cmd("cycle-audio-device source"))
+hl.bind(mod .. " + O", hl.dsp.exec_cmd("pulseaudio-control next-node"))
+hl.bind(mod .. " + M", hl.dsp.exec_cmd("pulseaudio-control --node-type input --node-blacklist '*.monitor' next-node"))
 
 -- Wallpaper
 
