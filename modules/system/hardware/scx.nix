@@ -1,5 +1,5 @@
 let
-  lavd =
+  useScxMode =
     mode:
     { config, ... }:
     {
@@ -18,8 +18,8 @@ let
 in
 {
   den.aspects.system.hardware.scx = {
-    nixos = lavd "Auto";
-    gaming.nixos = lavd "Gaming";
-    server.nixos = lavd "Server";
+    nixos = useScxMode "Auto";
+    gaming.nixos = useScxMode "Gaming";
+    server.nixos = useScxMode "Server";
   };
 }
