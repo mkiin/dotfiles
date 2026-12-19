@@ -29,7 +29,6 @@
           "PROTONPATH=${dwproton}"
           "WINEPREFIX=${prefix}"
           "PROTON_NO_FSYNC=1"
-          "PROTON_NO_ESYNC=1"
         ];
 
         exec =
