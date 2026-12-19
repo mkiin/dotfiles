@@ -5,6 +5,7 @@
     homeManager =
       { pkgs, user, ... }:
       let
+        vault = "ghq/github.com/${user.userName}/obsidian-store";
         obsidianGit = pkgs.fetchzip {
           name = "obsidian-git-2.41.1";
           url = "https://github.com/Vinzent03/obsidian-git/releases/download/2.41.1/obsidian-git-2.41.1.zip";
@@ -15,11 +16,21 @@
       {
         xdg.mimeApps.defaultApplications."x-scheme-handler/obsidian" = [ "obsidian.desktop" ];
 
+        # Only replace files managed by programs.obsidian inside the vault.
+        home.file = {
+          "${vault}/.obsidian/app.json".force = true;
+          "${vault}/.obsidian/appearance.json".force = true;
+          "${vault}/.obsidian/core-plugins.json".force = true;
+          "${vault}/.obsidian/community-plugins.json".force = true;
+          "${vault}/.obsidian/hotkeys.json".force = true;
+          "${vault}/.obsidian/plugins/${obsidianGit.manifestId}".force = true;
+        };
+
         programs.obsidian = {
           enable = true;
 
           vaults.main = {
-            target = "ghq/github.com/${user.userName}/obsidian-store";
+            target = vault;
 
             settings = {
               app = {

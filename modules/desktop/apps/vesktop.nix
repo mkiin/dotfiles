@@ -2,7 +2,12 @@
   den.aspects.desktop.apps.vesktop = {
     noctalia-templates.community = [ "discord" ];
 
-    homeManager = {
+    homeManager = { config, ... }: {
+      home.file = {
+        "${config.xdg.configHome}/vesktop/settings.json".force = true;
+        "${config.xdg.configHome}/vesktop/settings/settings.json".force = true;
+      };
+
       programs.vesktop = {
         enable = true;
 
