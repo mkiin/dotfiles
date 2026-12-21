@@ -12,7 +12,7 @@
 
             logo = {
               type = "kitty";
-              source = "${config.home.homeDirectory}/${user.dotfilesDir}/assets/dracaene.gif";
+              source = "${config.home.homeDirectory}/${user.dotfilesDir}/assets/doro-normal.gif";
               height = 10;
               preserveAspectRatio = true;
               padding.top = 2;

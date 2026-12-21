@@ -26,6 +26,9 @@
       _module.args = {
         inherit (host) primaryOutput;
         inherit (user) dotfilesDir;
+        airmonitorEndpoint = lib.findFirst (
+          e: e.service == "airmonitor"
+        ) (throw "airmonitor endpoint not published") service-endpoints;
         noctaliaWidgetLayout = import ./_noctalia/widget-layout.nix {
           inherit lib;
           inherit (host) primaryOutput;
