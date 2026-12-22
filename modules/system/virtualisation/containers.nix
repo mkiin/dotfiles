@@ -34,9 +34,9 @@
           };
 
           systemd.tmpfiles.rules = map (path: "d ${root}${path} - - - -") persist;
-          systemd.services."container@${name}".unitConfig.AssertPathExists = map (
-            path: root + path
-          ) (requiredFiles config.containers.${name}.config);
+          systemd.services."container@${name}".unitConfig.AssertPathExists = map (path: root + path) (
+            requiredFiles config.containers.${name}.config
+          );
         };
     };
 }
