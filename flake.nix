@@ -28,6 +28,11 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     airmonitor.url = "github:mkiin/airmonitor";
 
+    nix-vite-plus = {
+      url = "github:ryoppippi/nix-vite-plus";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -1,9 +1,18 @@
+{ inputs, ... }:
+let
+  vitePlus =
+    pkgs:
+    inputs.nix-vite-plus.packages.${pkgs.stdenv.hostPlatform.system}.vp.override {
+      nodejs = pkgs.nodejs-slim_24;
+    };
+in
 {
   den.aspects.development.lang.ts = {
     editor-lsp =
       { pkgs, ... }:
       let
         tsrs = pkgs.callPackage ./_ts/tsrs.nix { };
+        vp = vitePlus pkgs;
         oxcLanguage = {
           formatter.language_server.name = "oxfmt";
           language_servers = [
@@ -16,11 +25,9 @@
       {
         packages = [
           tsrs
-          pkgs.oxlint
-          pkgs.oxfmt
+          vp
           pkgs.package-version-server
         ];
-        env.OXLINT_TSGOLINT_PATH = "${tsrs}/bin/tsrs-lint";
         zed = {
           extensions = [
             "oxc"
@@ -44,9 +51,11 @@
             };
             oxlint = {
               binary = {
-                path = "${pkgs.oxlint}/bin/oxlint";
-                arguments = [ "--lsp" ];
-                env.OXLINT_TSGOLINT_PATH = "${tsrs}/bin/tsrs-lint";
+                path = "${vp}/bin/vp";
+                arguments = [
+                  "lint"
+                  "--lsp"
+                ];
               };
               initialization_options.settings = {
                 run = "onType";
@@ -56,8 +65,11 @@
               };
             };
             oxfmt.binary = {
-              path = "${pkgs.oxfmt}/bin/oxfmt";
-              arguments = [ "--lsp" ];
+              path = "${vp}/bin/vp";
+              arguments = [
+                "fmt"
+                "--lsp"
+              ];
             };
           };
         };
@@ -67,19 +79,30 @@
       { config, pkgs, ... }:
       let
         tsrs = pkgs.callPackage ./_ts/tsrs.nix { };
+        vp = vitePlus pkgs;
       in
       {
-        home.packages = with pkgs; [
-          nodejs-slim_24
-          pnpm
-          typescript
+        home.packages = [
+          pkgs.nodejs-slim_24
+          pkgs.pnpm
           tsrs
-          oxlint
-          oxfmt
-          package-version-server
+          vp
+          pkgs.package-version-server
         ];
 
-        home.sessionVariables.OXLINT_TSGOLINT_PATH = "${tsrs}/bin/tsrs-lint";
+        # Keep pnpm from installing a project-specific runtime.
+        home.sessionVariables.pnpm_config_runtime = "false";
+
+        # Equivalent to vp env off. Vite+ can still fall back to managed tools.
+        xdg.configFile."vite-plus/config.json".text = builtins.toJSON {
+          nodeShimMode = "system_first";
+          packageManagerShimModes = {
+            npm = "system_first";
+            pnpm = "system_first";
+            yarn = "system_first";
+            bun = "system_first";
+          };
+        };
 
         programs.bun.enable = true;
 
@@ -92,6 +115,7 @@
 
         xdg.configFile."pnpm/config.yaml".text = ''
           minimumReleaseAge: 2800
+          pmOnFail: ignore
         '';
       };
   };
