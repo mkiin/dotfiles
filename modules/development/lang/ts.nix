@@ -2,8 +2,9 @@
 let
   vitePlus =
     pkgs:
-    inputs.nix-vite-plus.packages.${pkgs.stdenv.hostPlatform.system}.vp.override {
-      nodejs = pkgs.nodejs-slim_24;
+    import ./_ts/vite-plus.nix {
+      inherit pkgs;
+      upstream = inputs.nix-vite-plus.packages.${pkgs.stdenv.hostPlatform.system}.vp;
     };
 in
 {
@@ -93,10 +94,8 @@ in
         # Keep pnpm from installing a project-specific runtime.
         home.sessionVariables.pnpm_config_runtime = "false";
 
-        # Enable with Vite+ >= 1.6.0 to block managed Node.js and package manager downloads.
-        # home.sessionVariables.VP_ENV_FORBIDDEN = "1";
+        home.sessionVariables.VP_ENV_FORBIDDEN = "1";
 
-        # Equivalent to vp env off. Vite+ can still fall back to managed tools.
         xdg.configFile."vite-plus/config.json".text = builtins.toJSON {
           nodeShimMode = "system_first";
           packageManagerShimModes = {
