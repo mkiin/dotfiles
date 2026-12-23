@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tsrs";
-  version = "7.1.0-beta.tsrs3";
+  version = "7.1.0";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@tsrs/linux-x64-gnu/-/linux-x64-gnu-${finalAttrs.version}.tgz";
-    hash = "sha512-erepwUH0NoRDjLeHEEEruh0Gd2/t0n2PHfJwXNlgSNbGM94+nNNZop0sYmjAtx63MadiC9YQXO6blTEQDVpDOg==";
+    hash = "sha512-V7kG7ZCcySzxBL5pGMbUhJjCkKvWqWLsnLijMHaaXMxTRl233RS2uezDWQEQPfn+fBtPSXDMCDmifLVh9G0Tvg==";
   };
 
   sourceRoot = "package";
