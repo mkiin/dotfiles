@@ -93,6 +93,9 @@ in
         # Keep pnpm from installing a project-specific runtime.
         home.sessionVariables.pnpm_config_runtime = "false";
 
+        # Enable with Vite+ >= 1.6.0 to block managed Node.js and package manager downloads.
+        # home.sessionVariables.VP_ENV_FORBIDDEN = "1";
+
         # Equivalent to vp env off. Vite+ can still fall back to managed tools.
         xdg.configFile."vite-plus/config.json".text = builtins.toJSON {
           nodeShimMode = "system_first";
