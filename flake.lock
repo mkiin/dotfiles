@@ -923,6 +923,26 @@
         "type": "github"
       }
     },
+    "nix-vite-plus": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796402936,
+        "narHash": "sha256-cULUjDHneKYJfnG7frH0S/MxmMkSC1hMsPoKSfTEtnA=",
+        "owner": "ryoppippi",
+        "repo": "nix-vite-plus",
+        "rev": "143e6c61bc39e3113a45e75e1ef27507420c634c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ryoppippi",
+        "repo": "nix-vite-plus",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795911899,
@@ -1179,6 +1199,7 @@
         "import-tree": "import-tree",
         "llm-agents": "llm-agents",
         "nix-secrets": "nix-secrets",
+        "nix-vite-plus": "nix-vite-plus",
         "nixpkgs": "nixpkgs_5",
         "nvimx": "nvimx",
         "ponytail-skill": "ponytail-skill",
