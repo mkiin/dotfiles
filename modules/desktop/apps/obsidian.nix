@@ -14,6 +14,9 @@
         };
       in
       {
+        # Electron runs `gio trash` when Obsidian moves a file to the system trash.
+        home.packages = [ pkgs.glib.bin ];
+
         xdg.mimeApps.defaultApplications."x-scheme-handler/obsidian" = [ "obsidian.desktop" ];
 
         # Only replace files managed by programs.obsidian inside the vault.
@@ -65,6 +68,7 @@
                 "word-count"
                 "file-recovery"
                 "canvas"
+                "bases"
               ];
 
               communityPlugins = [
