@@ -1,15 +1,15 @@
+{ lib, ... }:
 {
   den.aspects.system.greeter.sddm.nixos =
-    { pkgs, ... }:
+    { host, pkgs, ... }:
     let
-      wallpaper = ../../../wallpaper/yukinoshita_yukino__yahari_ore_no_seishun_lovecome_wa_machigatteiru.__051d70f5.png;
+      westonIni = pkgs.writeText "weston.ini" ''
+        [output]
+        name=DP-1
+        mode=off
+      '';
       theme = pkgs.sddm-astronaut.override {
-        themeConfig = {
-          Background = "${wallpaper}";
-          FormPosition = "left";
-          HaveFormBackground = true;
-          PartialBlur = false;
-        };
+        themeConfig = import ./_sddm/appearance.nix;
       };
     in
     {
@@ -18,6 +18,9 @@
       services.displayManager.sddm = {
         enable = true;
         wayland.enable = true;
+        settings.Wayland.CompositorCommand = lib.mkIf (
+          host.name == "yukino"
+        ) "${lib.getExe pkgs.weston} --shell=kiosk -c ${westonIni}";
         theme = "sddm-astronaut-theme";
         extraPackages = [ theme ];
       };
