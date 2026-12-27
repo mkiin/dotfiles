@@ -1,6 +1,13 @@
 { lib, ... }:
 {
   den.aspects.gaming.local.nikke = {
+    # Keep the launcher from resolving these names to external addresses.
+    nixos.networking.hosts."0.0.0.0" = [
+      "nikkelauncher.com"
+      "www.nikkelauncher.com"
+      "cache.nikkelauncher.com"
+    ];
+
     homeManager =
       { config, pkgs, ... }:
       let
