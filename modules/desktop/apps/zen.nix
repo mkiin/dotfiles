@@ -114,6 +114,7 @@ in
               "zen.urlbar.behavior" = "float";
 
               "xpinstall.signatures.required" = false;
+              "media.eme.enabled" = true;
 
               "privacy.globalprivacycontrol.enabled" = true;
               "dom.security.https_only_mode" = true;
