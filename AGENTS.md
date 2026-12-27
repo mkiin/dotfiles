@@ -21,6 +21,10 @@
 - Limit changes to the requested task. Do not change unrelated settings or add unrelated work.
 - Do not create or edit `README.md`. It is not a work log.
 
+## Git workflow
+
+- Create a branch only when the user explicitly requests one. Use the current branch for work, commits, and pushes unless the user specifies another branch.
+
 ## Lua diagnostics workflow
 
 - Use LuaLS itself to check Lua changes, rather than asking the user to transcribe editor diagnostics or provide screenshots.
