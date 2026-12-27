@@ -96,7 +96,6 @@
 
               def main [name?: string] {
                 let host = resolve-host $name
-                let target = $".#($host)"
                 let quoted_host = $host | to json --raw
                 let build_target = $".#nixosConfigurations.($quoted_host).config.system.build.toplevel"
 
@@ -108,16 +107,11 @@
 
                 print $"Building NixOS configuration: ($host)"
 
-                ^$builder build $build_target ${nixBuildFlags}
-
-                let status = $env.LAST_EXIT_CODE
-                if $status != 0 {
-                  exit $status
-                }
+                let system = (^$builder build $build_target --print-out-paths ${nixBuildFlags} | str trim)
 
                 print $"Switching to NixOS configuration: ($host)"
 
-                exec sudo nixos-rebuild switch --flake $target
+                exec sudo nixos-rebuild switch --store-path $system
               }
             ''
           );
