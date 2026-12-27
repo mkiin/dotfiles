@@ -38,6 +38,7 @@ in
   den.aspects.yukino.includes = [
     role.base
     role.desktop
+    system.greeter.sddm
     system.storage.btrfs
     system.storage.impermanence
     system.hardware.cpu.amd
@@ -57,6 +58,7 @@ in
   den.aspects.yui.includes = [
     role.base
     role.desktop
+    system.greeter.noctalia
     system.storage.ext4
     system.hardware.cpu.amd
     system.hardware.gpu.amd
