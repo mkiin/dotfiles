@@ -7,47 +7,22 @@
       ...
     }:
     let
-      nom = lib.getExe pkgs.nix-output-monitor;
-
-      nixBuildFlags = " --accept-flake-config --print-build-logs --show-trace";
-
-      isNonInteractive = ''
-        def is-non-interactive [] {
-          let github_actions = (
-            $env
-            | get --optional GITHUB_ACTIONS
-            | default ""
-            | str lowercase
-          ) == "true"
-
-          let ai_agent = [
-            CLAUDE_CODE
-            CLAUDECODE
-            CODEX_SANDBOX
-            CODEX_THREAD_ID
-            GEMINI_CLI
-            OPENCODE
-            AUGMENT_AGENT
-            GOOSE_PROVIDER
-            CURSOR_AGENT
-            AI_AGENT
-          ] | any {|name|
-            $env
-            | get --optional $name
-            | default ""
-            | is-not-empty
-          }
-
-          $github_actions or $ai_agent
-        }
-      '';
-      resolveHost = ''
-        def resolve-host [name: any] {
-          if $name == null {
-            sys host | get hostname
+      buildSystem = ''
+        def build-system [name?: string, --out-link: string = "result", --no-nom] {
+          let host = $name | default (sys host | get hostname)
+          let target = $".#nixosConfigurations.($host | to json --raw).config.system.build.toplevel"
+          let builder = if (is-terminal --stderr) and not $no_nom {
+            "${lib.getExe pkgs.nix-output-monitor}"
           } else {
-            $name
+            "nix"
           }
+
+          print $"Building NixOS configuration: ($host)"
+          let path = (
+            ^$builder build $target --out-link $out_link --print-out-paths --accept-flake-config --print-build-logs --show-trace
+            | str trim
+          )
+          { host: $host, path: $path }
         }
       '';
     in
@@ -57,21 +32,10 @@
           type = "app";
           program = toString (
             writeNu "nixos-build" ''
-              ${isNonInteractive}
-              ${resolveHost}
+              ${buildSystem}
 
-              def main [name?: string, --out-link: string = "result"] {
-                let host = resolve-host $name
-                let quoted_host = $host | to json --raw
-                let target = $".#nixosConfigurations.($quoted_host).config.system.build.toplevel"
-
-                print $"Building NixOS configuration: ($host)"
-
-                if (is-non-interactive) {
-                  exec nix build $target --out-link $out_link ${nixBuildFlags}
-                } else {
-                  exec ${nom} build $target --out-link $out_link ${nixBuildFlags}
-                }
+              def main [name?: string, --out-link: string = "result", --no-nom] {
+                build-system $name --out-link $out_link --no-nom=$no_nom | ignore
               }
             ''
           );
@@ -91,27 +55,12 @@
           type = "app";
           program = toString (
             writeNu "nixos-switch" ''
-              ${isNonInteractive}
-              ${resolveHost}
+              ${buildSystem}
 
-              def main [name?: string] {
-                let host = resolve-host $name
-                let quoted_host = $host | to json --raw
-                let build_target = $".#nixosConfigurations.($quoted_host).config.system.build.toplevel"
-
-                let builder = if (is-non-interactive) {
-                  "nix"
-                } else {
-                  "${nom}"
-                }
-
-                print $"Building NixOS configuration: ($host)"
-
-                let system = (^$builder build $build_target --print-out-paths ${nixBuildFlags} | str trim)
-
-                print $"Switching to NixOS configuration: ($host)"
-
-                exec sudo nixos-rebuild switch --store-path $system
+              def main [name?: string, --no-nom] {
+                let system = build-system $name --no-nom=$no_nom
+                print $"Switching to NixOS configuration: ($system.host)"
+                exec sudo nixos-rebuild switch --store-path $system.path
               }
             ''
           );
