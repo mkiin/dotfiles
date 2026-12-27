@@ -5,6 +5,7 @@
 }:
 let
   bitwardenId = "{446900e4-71c2-419f-a6a7-df9c091e268b}";
+  firefoxAccounts = [ "*://accounts.firefox.com" ];
   browser = [ "zen-beta.desktop" ];
 in
 {
@@ -50,9 +51,32 @@ in
             AutofillCreditCardEnabled = false;
             AutofillAddressEnabled = false;
 
-            ExtensionSettings.${bitwardenId} = {
-              installation_mode = "force_installed";
-              install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
+            # Zen 1.28b defaults, with accounts.firefox.com handled by ExtensionSettings.
+            Preferences."extensions.webextensions.restrictedDomains" = {
+              Status = "locked";
+              Value = lib.concatStringsSep "," [
+                "accounts-static.cdn.mozilla.net"
+                "addons.cdn.mozilla.net"
+                "addons.mozilla.org"
+                "api.accounts.firefox.com"
+                "content.cdn.mozilla.net"
+                "discovery.addons.mozilla.org"
+                "oauth.accounts.firefox.com"
+                "profile.accounts.firefox.com"
+                "support.mozilla.org"
+                "sync.services.mozilla.com"
+              ];
+            };
+
+            ExtensionSettings = {
+              "*".runtime_blocked_hosts = firefoxAccounts;
+              ${bitwardenId} = {
+                installation_mode = "force_installed";
+                install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
+                # Per-extension host rules replace the wildcard rules.
+                runtime_blocked_hosts = firefoxAccounts;
+                runtime_allowed_hosts = [ "https://accounts.firefox.com" ];
+              };
             };
             "3rdparty".Extensions.${bitwardenId}.environment.base = "https://${vaultwardenEndpoint.domain}";
 
