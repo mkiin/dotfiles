@@ -13,7 +13,7 @@ in
     yukino = {
       diskDevice = "/dev/disk/by-id/nvme-eui.000000000000000100a075244c33c582";
       keyboardLayout = "us";
-      primaryOutput = "DP-2";
+      primaryOutput = "DP-1";
       sshPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF71Mzulg4F9wwvfYVlf6r5HcWGFAwyt1ghl1N2p3oQ7";
       users.mkiin = { };
     };

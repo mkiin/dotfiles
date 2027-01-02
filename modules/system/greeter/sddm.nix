@@ -5,7 +5,7 @@
     let
       westonIni = pkgs.writeText "weston.ini" ''
         [output]
-        name=DP-1
+        name=DP-2
         mode=off
       '';
       theme = pkgs.sddm-astronaut.override {

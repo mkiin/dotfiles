@@ -24,7 +24,7 @@
         "lockscreen-widget-0000000000000013"
         "lockscreen-widget-0000000000000005"
         "lockscreen-login-box"
-        "lockscreen-login-box@DP-1"
+        "lockscreen-login-box@DP-2"
         "lockscreen-widget-0000000000000001"
         "lockscreen-widget-0000000000000002"
         "lockscreen-widget-0000000000000003"
@@ -40,10 +40,10 @@
         visible = true;
       };
       widget = {
-        "lockscreen-login-box@DP-1" = {
+        "lockscreen-login-box@DP-2" = {
           type = "login_box";
           enabled = true;
-          output = "DP-1";
+          output = "DP-2";
           cx = 960.0;
           cy = 898.0;
           box_width = 810.0;

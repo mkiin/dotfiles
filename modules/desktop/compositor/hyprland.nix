@@ -41,6 +41,7 @@ in
     homeManager =
       {
         config,
+        host,
         osConfig,
         pkgs,
         ...
@@ -89,7 +90,10 @@ in
           systemd.enable = false;
           configType = "lua";
 
-          settings.config.input.kb_layout = osConfig.services.xserver.xkb.layout;
+          settings.config = {
+            input.kb_layout = osConfig.services.xserver.xkb.layout;
+            cursor.default_monitor = lib.mkIf (host.primaryOutput != null) host.primaryOutput;
+          };
 
           extraLuaFiles = lib.genAttrs luaModules (name: {
             content = ./_hyprland/conf + "/${name}.lua";
